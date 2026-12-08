@@ -1,0 +1,11 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.4.15/schema.json",
+	"formatter": {
+		"enabled": true,
+		"useEditorconfig": true,
+		"indentStyle": "space",
+		"indentWidth": 8,
+		"lineWidth": 120,
+		"lineEnding": "lf"
+	}
+}
