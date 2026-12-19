@@ -36,12 +36,28 @@ return { -- Autocompletion
 
                 completion = {
                         documentation = { auto_show = true, auto_show_delay_ms = 500 },
+                        trigger = {
+                                -- Space opens the menu on C/C++ `#pragma` lines (OpenMP source), and `(` after accepting a clause.
+                                show_on_blocked_trigger_characters = function()
+                                        if require("blink_omp").on_pragma_line() then
+                                                return { "\n", "\t" }
+                                        end
+                                        return { " ", "\n", "\t" }
+                                end,
+                                show_on_x_blocked_trigger_characters = function()
+                                        if require("blink_omp").on_pragma_line() then
+                                                return { "'", '"', "{", "[" }
+                                        end
+                                        return { "'", '"', "(", "{", "[" }
+                                end,
+                        },
                 },
 
                 sources = {
-                        default = { "lsp", "path", "snippets", "lazydev" },
+                        default = { "lsp", "path", "snippets", "lazydev", "omp" },
                         providers = {
                                 lazydev = { module = "lazydev.integrations.blink", score_offset = 100 },
+                                omp = { name = "OpenMP", module = "blink_omp", score_offset = 50 },
                                 -- codeium = { name = 'Codeium', module = 'codeium.blink', async = true },
                         },
                 },
